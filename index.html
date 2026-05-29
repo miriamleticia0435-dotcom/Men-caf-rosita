@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cafetería Rosita 🌸</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Nunito:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --lila:#D27DEE;--rosa:#DB79AA;
+  --lila-c:#f0d4f8;--rosa-c:#fce4f1;
+  --lila-o:#a34fc1;--rosa-o:#b5527f;
+  --crema:#fdf6fb;--texto:#3d1a4a;--suave:#7a4d8a;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Nunito',sans-serif;background:var(--crema);color:var(--texto);overflow-x:hidden;}
+
+/* ── FONDO FLORAL TEXTURIZADO ── */
+body::before{
+  content:'';position:fixed;inset:0;pointer-events:none;z-index:0;
+  background-image:
+    radial-gradient(circle at 15% 15%,rgba(210,125,238,.13) 0%,transparent 45%),
+    radial-gradient(circle at 85% 85%,rgba(219,121,170,.13) 0%,transparent 45%),
+    radial-gradient(circle at 50% 50%,rgba(210,125,238,.07) 0%,transparent 65%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cg opacity='.09'%3E%3Ccircle cx='15' cy='15' r='2' fill='%23D27DEE'/%3E%3Ccircle cx='60' cy='10' r='1.5' fill='%23DB79AA'/%3E%3Ccircle cx='105' cy='20' r='2' fill='%23D27DEE'/%3E%3Ccircle cx='10' cy='60' r='1.5' fill='%23DB79AA'/%3E%3Ccircle cx='110' cy='65' r='2' fill='%23D27DEE'/%3E%3Ccircle cx='30' cy='100' r='1.5' fill='%23DB79AA'/%3E%3Ccircle cx='80' cy='110' r='2' fill='%23D27DEE'/%3E%3Cpath d='M55 55 Q60 48 65 55 Q60 62 55 55Z' fill='%23DB79AA'/%3E%3Cpath d='M45 55 Q55 45 65 55 Q55 65 45 55Z' fill='none' stroke='%23D27DEE' stroke-width='1'/%3E%3Ccircle cx='55' cy='55' r='3' fill='%23DB79AA'/%3E%3Cpath d='M95 35 Q100 28 105 35 Q100 42 95 35Z' fill='%23D27DEE'/%3E%3Cpath d='M85 35 Q95 25 105 35 Q95 45 85 35Z' fill='none' stroke='%23DB79AA' stroke-width='1'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+/* ── REGISTRO ── */
+#reg{position:fixed;inset:0;background:linear-gradient(135deg,rgba(240,212,248,.97),rgba(252,228,241,.97));display:flex;align-items:center;justify-content:center;z-index:1000;}
+.r-card{background:#fff;border-radius:28px;padding:48px 44px;max-width:430px;width:92%;box-shadow:0 20px 60px rgba(210,125,238,.25);text-align:center;position:relative;overflow:hidden;animation:up .6s ease;}
+.r-card::before{content:'';position:absolute;top:0;left:0;right:0;height:6px;background:linear-gradient(90deg,var(--lila),var(--rosa),var(--lila));}
+.r-flor{font-size:52px;margin-bottom:8px;display:block;animation:float 3s ease-in-out infinite;}
+.r-card h1{font-family:'Playfair Display',serif;font-size:2.2rem;color:var(--lila-o);margin-bottom:4px;}
+.r-sub{color:var(--rosa);font-size:.9rem;letter-spacing:2px;text-transform:uppercase;margin-bottom:28px;font-weight:600;}
+.f-grp{margin-bottom:16px;text-align:left;}
+.f-grp label{display:block;font-size:.82rem;font-weight:700;color:var(--suave);margin-bottom:6px;}
+.f-grp input,.f-grp select{width:100%;padding:12px 16px;border:1.5px solid var(--lila-c);border-radius:12px;font-family:'Nunito',sans-serif;font-size:.95rem;color:var(--texto);background:var(--crema);transition:all .25s;outline:none;}
+.f-grp input:focus,.f-grp select:focus{border-color:var(--lila);background:#fff;box-shadow:0 0 0 4px rgba(210,125,238,.12);}
+.btn-reg{width:100%;padding:15px;background:linear-gradient(135deg,var(--lila),var(--rosa));color:#fff;border:none;border-radius:14px;font-family:'Nunito',sans-serif;font-size:1rem;font-weight:700;cursor:pointer;margin-top:10px;transition:all .3s;box-shadow:0 4px 16px rgba(210,125,238,.4);}
+.btn-reg:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(210,125,238,.5);}
+.err{color:#c0392b;font-size:.82rem;margin-top:10px;display:none;}
+
+/* ── MAIN ── */
+#main{display:none;position:relative;z-index:1;}
+
+/* ── HEADER ── */
+header{background:linear-gradient(135deg,rgba(210,125,238,.93),rgba(219,121,170,.93));backdrop-filter:blur(12px);position:sticky;top:0;z-index:100;box-shadow:0 4px 20px rgba(210,125,238,.3);}
+.h-inner{display:flex;align-items:center;justify-content:space-between;padding:16px 32px;}
+.logo-w{display:flex;align-items:center;gap:14px;}
+.logo-ic{width:52px;height:52px;background:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:26px;box-shadow:0 4px 12px rgba(0,0,0,.15);animation:float 3s ease-in-out infinite;}
+.logo-tx h1{font-family:'Playfair Display',serif;font-size:1.9rem;color:#fff;line-height:1;text-shadow:0 2px 8px rgba(0,0,0,.2);}
+.logo-tx span{font-size:.72rem;color:rgba(255,255,255,.85);letter-spacing:3px;text-transform:uppercase;}
+.u-info{display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.2);padding:10px 18px;border-radius:30px;}
+.u-av{width:36px;height:36px;background:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:700;color:var(--lila-o);}
+.u-info span{color:#fff;font-weight:600;font-size:.9rem;}
+
+/* ── HERO FLORAL ── */
+.hero{background:linear-gradient(160deg,rgba(240,212,248,.65),rgba(252,228,241,.65));padding:50px 32px 40px;text-align:center;border-bottom:1px solid rgba(210,125,238,.2);position:relative;overflow:hidden;}
+.hero::before,.hero::after{content:'🌸';position:absolute;font-size:80px;opacity:.07;pointer-events:none;}
+.hero::before{top:-10px;left:-20px;}
+.hero::after{bottom:-10px;right:-20px;}
+.hero h2{font-family:'Playfair Display',serif;font-size:2.6rem;color:var(--lila-o);margin-bottom:10px;}
+.hero p{color:var(--suave);font-size:1.05rem;max-width:520px;margin:0 auto 24px;line-height:1.6;}
+.flores-deco{font-size:1.4rem;letter-spacing:6px;margin-bottom:20px;display:block;}
+.stand-banner{display:flex;align-items:center;gap:18px;background:linear-gradient(135deg,rgba(210,125,238,.14),rgba(219,121,170,.14));border:1.5px dashed var(--rosa);border-radius:18px;padding:18px 28px;max-width:600px;margin:0 auto;text-align:left;}
+.stand-ic{font-size:42px;flex-shrink:0;animation:float 2.5s ease-in-out infinite;}
+.stand-tx h3{font-family:'Playfair Display',serif;color:var(--lila-o);font-size:1.05rem;margin-bottom:4px;}
+.stand-tx p{color:var(--suave);font-size:.83rem;line-height:1.5;margin:0;}
+.badge-free{background:linear-gradient(135deg,var(--lila),var(--rosa));color:#fff;font-size:.7rem;font-weight:700;padding:4px 10px;border-radius:20px;display:inline-block;margin-top:6px;letter-spacing:.5px;text-transform:uppercase;}
+
+/* ── SECCIÓN MENÚ ── */
+.menu-sec{padding:40px 22px;max-width:1280px;margin:0 auto;}
+.sec-tit{text-align:center;margin-bottom:36px;}
+.sec-tit h2{font-family:'Playfair Display',serif;font-size:2rem;color:var(--lila-o);}
+.sec-tit p{color:var(--suave);font-size:.88rem;margin-top:6px;}
+.linea{width:80px;height:3px;background:linear-gradient(90deg,var(--lila),var(--rosa));margin:10px auto 0;border-radius:2px;}
+
+/* ── FILTROS ── */
+.filtros{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-bottom:34px;}
+.f-btn{padding:8px 20px;border-radius:30px;border:1.5px solid var(--lila-c);background:#fff;color:var(--suave);font-family:'Nunito',sans-serif;font-size:.84rem;font-weight:600;cursor:pointer;transition:all .25s;}
+.f-btn:hover,.f-btn.act{background:linear-gradient(135deg,var(--lila),var(--rosa));color:#fff;border-color:transparent;box-shadow:0 4px 12px rgba(210,125,238,.35);transform:translateY(-1px);}
+
+/* ── GRID ── */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(285px,1fr));gap:22px;}
+.card{background:#fff;border-radius:22px;overflow:hidden;box-shadow:0 4px 20px rgba(210,125,238,.1);border:1px solid rgba(210,125,238,.15);transition:all .3s;animation:up .5s ease backwards;}
+.card:hover{transform:translateY(-6px);box-shadow:0 14px 38px rgba(210,125,238,.22);}
+
+/* ── IMAGEN PRODUCTO ── */
+.p-img{height:215px;position:relative;overflow:hidden;background:linear-gradient(135deg,#f0d4f8,#fce4f1);}
+.p-img::before{content:'';position:absolute;inset:0;background:linear-gradient(90deg,#f0d4f8 25%,rgba(255,255,255,.5) 50%,#fce4f1 75%);background-size:200% 100%;animation:skel 1.4s infinite;z-index:0;}
+.p-img.ok::before{display:none;}
+@keyframes skel{0%{background-position:200% 0}100%{background-position:-200% 0}}
+.p-img img.foto{width:100%;height:100%;object-fit:cover;object-position:center;display:block;position:absolute;inset:0;opacity:0;transition:transform .5s ease,opacity .4s ease;z-index:1;}
+.p-img img.foto.vis{opacity:1;}
+.card:hover .foto{transform:scale(1.07);}
+.overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(61,26,74,.42) 0%,transparent 52%);z-index:2;pointer-events:none;}
+/* flor decorativa en esquina de cada tarjeta */
+.flor-corner{position:absolute;bottom:10px;left:12px;font-size:18px;z-index:3;opacity:.7;pointer-events:none;}
+.num{position:absolute;top:12px;left:12px;background:linear-gradient(135deg,var(--lila),var(--rosa));color:#fff;width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.8rem;font-weight:700;box-shadow:0 2px 8px rgba(0,0,0,.22);z-index:5;}
+.cat-badge{position:absolute;top:12px;right:12px;font-size:.68rem;font-weight:700;padding:3px 10px;border-radius:20px;text-transform:uppercase;letter-spacing:.5px;z-index:5;background:rgba(255,255,255,.88);}
+.cat-cafe{color:var(--lila-o);}
+.cat-postre{color:var(--rosa-o);}
+.cat-malteada{color:var(--lila-o);}
+.cat-snack{color:#5a7a2e;}
+
+/* ── INFO PRODUCTO ── */
+.p-info{padding:18px 20px;}
+.p-nom{font-family:'Playfair Display',serif;font-size:1.1rem;color:var(--texto);margin-bottom:5px;}
+.p-desc{font-size:.81rem;color:var(--suave);line-height:1.5;margin-bottom:13px;}
+.comp-tit{font-size:.75rem;font-weight:700;color:var(--lila-o);margin-bottom:7px;text-transform:uppercase;letter-spacing:.5px;display:flex;align-items:center;gap:5px;}
+.comp-tit::before{content:'🌸';font-size:.75rem;}
+.comp-list{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:13px;}
+.comp{display:flex;align-items:center;gap:5px;background:var(--rosa-c);border-radius:8px;padding:5px 9px;font-size:.77rem;color:var(--suave);cursor:pointer;transition:all .2s;border:1px solid transparent;}
+.comp:hover{background:var(--lila-c);}
+.comp input{display:none;}
+.comp.sel{background:linear-gradient(135deg,rgba(210,125,238,.2),rgba(219,121,170,.2));border-color:var(--lila);color:var(--lila-o);font-weight:600;}
+.c-precio{color:var(--rosa);font-weight:700;}
+.precio-row{display:flex;align-items:center;justify-content:space-between;margin-top:10px;}
+.precio-col{display:flex;flex-direction:column;}
+.p-base{font-size:.73rem;color:var(--suave);}
+.p-total{font-size:1.3rem;font-weight:700;color:var(--lila-o);}
+.btn-add{padding:10px 20px;background:linear-gradient(135deg,var(--lila),var(--rosa));color:#fff;border:none;border-radius:30px;font-family:'Nunito',sans-serif;font-size:.86rem;font-weight:700;cursor:pointer;transition:all .25s;box-shadow:0 3px 10px rgba(210,125,238,.35);}
+.btn-add:hover{transform:translateY(-2px) scale(1.03);box-shadow:0 6px 16px rgba(210,125,238,.45);}
+
+/* ── SEPARADOR FLORAL ── */
+.sep-floral{text-align:center;padding:20px 0 4px;font-size:1.1rem;letter-spacing:8px;color:var(--rosa);opacity:.6;}
+
+/* ── CARRITO ── */
+.cart-float{position:fixed;bottom:28px;right:28px;z-index:200;}
+.cart-btn{background:linear-gradient(135deg,var(--lila),var(--rosa));color:#fff;border:none;width:64px;height:64px;border-radius:50%;font-size:26px;cursor:pointer;box-shadow:0 6px 24px rgba(210,125,238,.5);display:flex;align-items:center;justify-content:center;transition:all .3s;position:relative;}
+.cart-btn:hover{transform:scale(1.08);}
+.cart-n{position:absolute;top:-4px;right:-4px;background:#c0392b;color:#fff;width:24px;height:24px;border-radius:50%;font-size:.7rem;font-weight:700;display:none;align-items:center;justify-content:center;border:2px solid #fff;}
+.overlay-m{display:none;position:fixed;inset:0;background:rgba(61,26,74,.5);z-index:300;align-items:center;justify-content:center;padding:20px;backdrop-filter:blur(4px);}
+.overlay-m.vis{display:flex;}
+.modal{background:#fff;border-radius:24px;padding:32px;max-width:480px;width:100%;max-height:80vh;overflow-y:auto;box-shadow:0 20px 60px rgba(210,125,238,.3);animation:up .35s ease;position:relative;}
+.modal::before{content:'';position:absolute;top:0;left:0;right:0;height:5px;background:linear-gradient(90deg,var(--lila),var(--rosa),var(--lila));}
+.m-tit{font-family:'Playfair Display',serif;font-size:1.6rem;color:var(--lila-o);margin-bottom:20px;padding-bottom:14px;border-bottom:1px solid var(--lila-c);}
+.ci{display:flex;align-items:center;gap:13px;padding:11px 0;border-bottom:1px solid var(--rosa-c);}
+.ci-img{width:54px;height:54px;border-radius:11px;overflow:hidden;flex-shrink:0;border:2px solid var(--lila-c);}
+.ci-img img{width:100%;height:100%;object-fit:cover;}
+.ci-info{flex:1;}
+.ci-nom{font-weight:600;color:var(--texto);font-size:.93rem;}
+.ci-comp{font-size:.76rem;color:var(--suave);margin-top:2px;}
+.ci-p{font-weight:700;color:var(--lila-o);font-size:1rem;white-space:nowrap;}
+.btn-q{background:none;border:none;cursor:pointer;color:var(--rosa);font-size:1.1rem;padding:4px;border-radius:6px;transition:all .2s;}
+.btn-q:hover{background:var(--rosa-c);}
+.cart-tot{margin-top:20px;padding:16px;background:var(--crema);border-radius:14px;display:flex;justify-content:space-between;align-items:center;}
+.cart-tot span:first-child{font-weight:700;color:var(--suave);}
+.cart-tot span:last-child{font-size:1.5rem;font-weight:700;color:var(--lila-o);}
+.cart-btns{display:flex;gap:12px;margin-top:16px;}
+.btn-can{flex:1;padding:12px;background:var(--crema);color:var(--suave);border:1.5px solid var(--lila-c);border-radius:12px;font-family:'Nunito',sans-serif;font-weight:600;cursor:pointer;transition:all .2s;}
+.btn-can:hover{background:var(--lila-c);}
+.btn-ped{flex:2;padding:12px;background:linear-gradient(135deg,var(--lila),var(--rosa));color:#fff;border:none;border-radius:12px;font-family:'Nunito',sans-serif;font-weight:700;cursor:pointer;box-shadow:0 4px 14px rgba(210,125,238,.4);transition:all .25s;}
+.btn-ped:hover{transform:translateY(-2px);}
+.cart-empty{text-align:center;padding:30px 20px;color:var(--suave);}
+.cart-empty div{font-size:48px;margin-bottom:12px;}
+/* confirm */
+.m-conf{text-align:center;padding:10px 0;}
+.conf-ic{font-size:68px;display:block;margin-bottom:14px;animation:float 2s ease-in-out infinite;}
+.m-conf h2{font-family:'Playfair Display',serif;color:var(--lila-o);font-size:1.65rem;margin-bottom:10px;}
+.m-conf p{color:var(--suave);font-size:.93rem;line-height:1.6;margin-bottom:7px;}
+.stand-rem{background:linear-gradient(135deg,rgba(210,125,238,.12),rgba(219,121,170,.12));border-radius:14px;padding:14px;margin:14px 0;border:1px dashed var(--rosa);}
+.stand-rem p{margin:0;font-size:.88rem;color:var(--lila-o);font-weight:600;}
+
+/* ── TOAST ── */
+.toast{position:fixed;bottom:110px;right:28px;background:linear-gradient(135deg,var(--lila),var(--rosa));color:#fff;padding:11px 20px;border-radius:30px;font-size:.86rem;font-weight:600;box-shadow:0 6px 20px rgba(210,125,238,.4);z-index:400;opacity:0;transform:translateY(10px);transition:all .35s ease;pointer-events:none;}
+.toast.vis{opacity:1;transform:translateY(0);}
+
+/* ── FOOTER ── */
+footer{text-align:center;padding:28px;color:var(--suave);font-size:.84rem;border-top:1px solid var(--lila-c);margin-top:40px;position:relative;}
+footer::before{content:'🌸 ✿ 🌷 ✿ 🌸';display:block;font-size:1rem;letter-spacing:8px;margin-bottom:10px;opacity:.4;}
+
+/* ── ANIMACIONES ── */
+@keyframes up{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+
+@media(max-width:600px){
+  .h-inner{padding:13px 16px;}
+  .hero{padding:36px 16px 28px;}
+  .hero h2{font-size:2rem;}
+  .menu-sec{padding:26px 12px;}
+  .stand-banner{flex-direction:column;text-align:center;}
+}
+</style>
+</head>
+<body>
+
+<!-- REGISTRO -->
+<div id="reg">
+  <div class="r-card">
+    <span class="r-flor">🌸</span>
+    <h1>Cafetería Rosita</h1>
+    <p class="r-sub">✦ Jardín de Sabores ✦</p>
+    <div class="f-grp"><label>Tu nombre 🌷</label><input type="text" id="rn" placeholder="¿Cómo te llamas?" autocomplete="off"></div>
+    <div class="f-grp"><label>Correo electrónico</label><input type="email" id="re" placeholder="tu@correo.com" autocomplete="off"></div>
+    <div class="f-grp"><label>¿Cómo nos conociste?</label>
+      <select id="rc"><option value="">— Selecciona —</option><option>Redes sociales</option><option>Recomendación de una amiga</option><option>Pasé por aquí</option><option>Publicidad</option><option>Google Maps</option></select>
+    </div>
+    <button class="btn-reg" onclick="registrar()">🌷 Entrar al Jardín</button>
+    <p class="err" id="err">Por favor llena nombre y correo ✨</p>
+  </div>
+</div>
+
+<!-- MAIN -->
+<div id="main">
+  <header>
+    <div class="h-inner">
+      <div class="logo-w">
+        <div class="logo-ic">🌸</div>
+        <div class="logo-tx"><h1>Rosita</h1><span>Jardín de Sabores ✦</span></div>
+      </div>
+      <div class="u-info">
+        <div class="u-av" id="uav">R</div>
+        <span id="unom">Bienvenida</span>
+      </div>
+    </div>
+  </header>
+
+  <div class="hero">
+    <span class="flores-deco">🌸 🌺 🌷 🌼 🌻 🌼 🌷 🌺 🌸</span>
+    <h2>✨ Menú Floral Digital ✨</h2>
+    <p>Cada bocado inspirado en la belleza de las flores — cafés, postres, malteadas y snacks llenos de color y sabor</p>
+    <div class="stand-banner">
+      <div class="stand-ic">📸</div>
+      <div class="stand-tx">
+        <h3>🌷 Stand de Fotografía Floral</h3>
+        <p>Sesión de fotos con props de flores, fondos de rosas y accesorios temáticos para tu recuerdo especial.</p>
+        <span class="badge-free">🌸 Gratis con la compra de cualquier café</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="menu-sec">
+    <div class="sec-tit">
+      <h2>🌸 Nuestro Jardín de Sabores</h2>
+      <p>Selecciona complementos para personalizar — el precio se ajusta automáticamente</p>
+      <div class="linea"></div>
+    </div>
+
+    <div class="filtros">
+      <button class="f-btn act" onclick="filtrar('todos',this)">🌸 Todo</button>
+      <button class="f-btn" onclick="filtrar('cafe',this)">☕ Cafés</button>
+      <button class="f-btn" onclick="filtrar('postre',this)">🍰 Postres</button>
+      <button class="f-btn" onclick="filtrar('malteada',this)">🥤 Malteadas</button>
+      <button class="f-btn" onclick="filtrar('snack',this)">🍓 Snacks</button>
+    </div>
+
+    <div class="grid" id="grid"></div>
+  </div>
+
+  <footer>
+    <p><strong>Cafetería Rosita</strong> — Hecho con amor, flores y azúcar 🌸</p>
+    <p style="margin-top:5px;font-size:.77rem">📸 ¡Tu sesión fotográfica floral es gratis con cualquier café!</p>
+  </footer>
+</div>
+
+<!-- CARRITO -->
+<div class="cart-float">
+  <button class="cart-btn" onclick="abrirCart()">🛒<span class="cart-n" id="cn">0</span></button>
+</div>
+<div class="toast" id="toast"></div>
+
+<!-- MODAL CARRITO -->
+<div class="overlay-m" id="mCart">
+  <div class="modal">
+    <h2 class="m-tit">🛒 Tu Orden Floral</h2>
+    <div id="cartBody"></div>
+    <div class="cart-btns">
+      <button class="btn-can" onclick="cerrarCart()">Seguir viendo</button>
+      <button class="btn-ped" onclick="pedirOrden()">¡Ordenar ahora! 🌸</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL CONFIRMACIÓN -->
+<div class="overlay-m" id="mConf">
+  <div class="modal">
+    <div class="m-conf">
+      <span class="conf-ic">🌸</span>
+      <h2>¡Pedido recibido!</h2>
+      <p id="confTxt">Tu orden está en camino, preciosa.</p>
+      <p>En unos minutos tendrás todo listo con el cariño de nuestro jardín.</p>
+      <div class="stand-rem" id="standRem" style="display:none"><p>📸 ¡Pasa al Stand Floral! Tu sesión de fotos es gratis por tu café de hoy 🌷</p></div>
+      <button class="btn-ped" style="width:100%;margin-top:20px" onclick="cerrarConf()">¡Volver al menú! 🌸</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ═══════════════════════════════════════════════════════════════
+// FOTOS REALES — IDs verificados de Pexels
+// ═══════════════════════════════════════════════════════════════
+const F = {
+  // ☕ CAFÉS
+  1:  "https://images.pexels.com/photos/10633964/pexels-photo-10633964.jpeg?auto=compress&cs=tinysrgb&w=600&h=440&fit=crop",
+  2:  "https://images.pexels.com/photos/4913342/pexels-photo-4913342.jpeg?auto=compress&cs=tinysrgb&w=600&h=440&fit=crop",
+  3:  "https://images.pexels.com/photos/302899/pexels-photo-302899.jpeg?auto=compress&cs=tinysrgb&w=600&h=440&fit=crop",
+  4:  "https://images.pexels.com/photos/8678927/pexels-photo-8678927.jpeg?auto=compress&cs=tinysrgb&w=600&h=440&fit=crop",
+  5:  "https://images.pexels.com/photos/28730007/pexels-photo-28730007.jpeg?auto=compress&cs=tinysrgb&w=600&h=440&fit=crop",
+  // 🍰 POSTRES
+  6:  "https://images.pexels.com/photos/1857157/pexels-photo-1857157.jpeg?auto=compress&cs=tinysrgb&w=600&h=440&fit=crop",
+  7:  "https://images.pexels.com/photos/8874015/pexels-photo-8874015.jpeg?auto=compress&cs=tinysrgb&w=600&h=440&fit=crop",
+  8:  "https://images.pexels.com/photos/15779773/pexels-photo-15779773.jpeg?auto=compress&cs=tinysrgb&w=600&h=440&fit=crop",
+  9:  "https://images.pexels.com/photos/11513598/pexels-photo-11513598.jpeg?auto=compress&cs=tinysrgb&w=600&h=440&fit=crop",
+  10: "https://images.pexels.com/photos/4722018/pexels-photo-4722018.jpeg?auto=compress&cs=tinysrgb&w=600&h=440&fit=crop",
+  // 🥤 MALTEADAS
+  11: "https://images.pexels.com/photos/2638026/pexels-photo-2638026.jpeg?auto=compress&cs=tinysrgb&w=600&h=440&fit=crop",
+  12: "https://images.pexels.com/photos/2424832/pexels-photo-2424832.jpeg?auto=compress&cs=tinysrgb&w=600&h=440&fit=crop",
+  13: "https://images.pexels.com/photos/3342301/pexels-photo-3342301.jpeg?auto=compress&cs=tinysrgb&w=600&h=440&fit=crop",
+  14: "https://images.pexels.com/photos/10066814/pexels-photo-10066814.jpeg?auto=compress&cs=tinysrgb&w=600&h=440&fit=crop",
+  15: "https://images.pexels.com/photos/11381485/pexels-photo-11381485.jpeg?auto=compress&cs=tinysrgb&w=600&h=440&fit=crop",
+  // 🍓 SNACKS
+  16: "https://images.pexels.com/photos/4006347/pexels-photo-4006347.jpeg?auto=compress&cs=tinysrgb&w=600&h=440&fit=crop",
+  17: "https://images.pexels.com/photos/3026806/pexels-photo-3026806.jpeg?auto=compress&cs=tinysrgb&w=600&h=440&fit=crop",
+  18: "https://images.pexels.com/photos/8119715/pexels-photo-8119715.jpeg?auto=compress&cs=tinysrgb&w=600&h=440&fit=crop",
+  19: "https://images.pexels.com/photos/3026804/pexels-photo-3026804.jpeg?auto=compress&cs=tinysrgb&w=600&h=440&fit=crop",
+  20: "https://images.pexels.com/photos/3779937/pexels-photo-3779937.jpeg?auto=compress&cs=tinysrgb&w=600&h=440&fit=crop",
+  21: "https://images.pexels.com/photos/3434526/pexels-photo-3434526.jpeg?auto=compress&cs=tinysrgb&w=600&h=440&fit=crop",
+  22: "https://images.pexels.com/photos/372886/pexels-photo-372886.jpeg?auto=compress&cs=tinysrgb&w=600&h=440&fit=crop",
+  23: "https://images.pexels.com/photos/1894325/pexels-photo-1894325.jpeg?auto=compress&cs=tinysrgb&w=600&h=440&fit=crop"
+};
+
+// Fallback Unsplash si Pexels falla
+const FB = {
+  1:"https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=600&h=440&fit=crop",
+  2:"https://images.unsplash.com/photo-1572442388796-11668a67e53d?w=600&h=440&fit=crop",
+  3:"https://images.unsplash.com/photo-1572442388796-11668a67e53d?w=600&h=440&fit=crop",
+  4:"https://images.unsplash.com/photo-1556679343-c7306c1976bc?w=600&h=440&fit=crop",
+  5:"https://images.unsplash.com/photo-1515823662972-da6a2e4d3002?w=600&h=440&fit=crop",
+  6:"https://images.unsplash.com/photo-1565958011703-44f9829ba187?w=600&h=440&fit=crop",
+  7:"https://images.unsplash.com/photo-1486427944299-d1955d23e34d?w=600&h=440&fit=crop",
+  8:"https://images.unsplash.com/photo-1569864358642-9d1684040f43?w=600&h=440&fit=crop",
+  9:"https://images.unsplash.com/photo-1562376552-0d160a2f238d?w=600&h=440&fit=crop",
+  10:"https://images.unsplash.com/photo-1533134242443-d4fd215305ad?w=600&h=440&fit=crop",
+  11:"https://images.unsplash.com/photo-1541658016709-82535e94bc69?w=600&h=440&fit=crop",
+  12:"https://images.unsplash.com/photo-1579954115545-a95591f28bfc?w=600&h=440&fit=crop",
+  13:"https://images.unsplash.com/photo-1570197571499-166b36435e9f?w=600&h=440&fit=crop",
+  14:"https://images.unsplash.com/photo-1567206563114-c179900d7cf2?w=600&h=440&fit=crop",
+  15:"https://images.unsplash.com/photo-1461023058943-07fcbe16d735?w=600&h=440&fit=crop",
+  16:"https://images.unsplash.com/photo-1571748982800-fa51082c2224?w=600&h=440&fit=crop",
+  17:"https://images.unsplash.com/photo-1622484212850-eb596d769edc?w=600&h=440&fit=crop",
+  18:"https://images.unsplash.com/photo-1490474418585-ba9bad8fd0ea?w=600&h=440&fit=crop",
+  19:"https://images.unsplash.com/photo-1606313564200-e75d5e30476c?w=600&h=440&fit=crop",
+  20:"https://images.unsplash.com/photo-1551024601-bec78aea704b?w=600&h=440&fit=crop",
+  21:"https://images.unsplash.com/photo-1509365465985-25d11c17e812?w=600&h=440&fit=crop",
+  22:"https://images.unsplash.com/photo-1624371414361-e670edf4933b?w=600&h=440&fit=crop",
+  23:"https://images.unsplash.com/photo-1573821663912-569905455b1c?w=600&h=440&fit=crop"
+};
+
+// Flor decorativa por categoría
+const FLOR = {cafe:'🌸',postre:'🌺',malteada:'🌷',snack:'🌼'};
+
+// ═══════════════════════════════════════════════════════════════
+// PRODUCTOS — 100% temática floral, sin personajes
+// ═══════════════════════════════════════════════════════════════
+const P = [
+  // ── CAFÉS ─────────────────────────────────────────────────
+  {id:1,  n:"Latte Pétalos de Rosa",       d:"Espresso doble con leche vaporizada, sirope de rosas, espuma sedosa y pétalos comestibles sobre la crema",                      cat:"cafe",    p:65,  c:[{n:"Leche de almendras",p:12},{n:"Sirope de lavanda",p:8},{n:"Extra shot",p:10},{n:"Crema batida",p:8}]},
+  {id:2,  n:"Cappuccino Jardín",            d:"Cappuccino clásico con arte latte de flor, azúcar de violeta y espuma dorada cremosa",                                           cat:"cafe",    p:68,  c:[{n:"Extra espuma",p:5},{n:"Canela en rama",p:6},{n:"Leche de avena",p:12},{n:"Sirope de vainilla",p:7}]},
+  {id:3,  n:"Latte Lavanda & Miel",         d:"Latte suave con leche de avena, sirope de lavanda artesanal, miel de abeja y flores de lavanda cristalizadas",                  cat:"cafe",    p:72,  c:[{n:"Leche de coco",p:12},{n:"Extra lavanda",p:8},{n:"Polvo de mariposa azul",p:15},{n:"Miel extra",p:6}]},
+  {id:4,  n:"Té de Hibisco en Flor",        d:"Infusión de flores de hibisco, rosa silvestre y menta fresca, servida con hielo, pétalos y rodaja de limón",                    cat:"cafe",    p:55,  c:[{n:"Burbujas de tapioca",p:15},{n:"Endulzante de agave",p:5},{n:"Limón Meyer",p:6},{n:"Jengibre fresco",p:6}]},
+  {id:5,  n:"Matcha Flor de Cerezo",        d:"Matcha japonés ceremonial con leche de coco, polvo de sakura rosa y perlas de tapioca — verde vibrante y cremoso",              cat:"cafe",    p:78,  c:[{n:"Grado ceremonial",p:18},{n:"Extra tapioca rosa",p:10},{n:"Leche de almendras",p:12},{n:"Sirope de fresa",p:8}]},
+  // ── POSTRES ───────────────────────────────────────────────
+  {id:6,  n:"Tarta Bouquet de Flores",      d:"Pastel de mousse con glaseado espejo rosado, decorado con flores comestibles frescas, fresas y crema batida",                    cat:"postre",  p:95,  c:[{n:"Flores comestibles extra",p:15},{n:"Fresas frescas",p:18},{n:"Coulis de frambuesa",p:12},{n:"Helado de vainilla",p:22}]},
+  {id:7,  n:"Cupcakes Jardín Rosa",         d:"Cupcakes esponjosos con betún de frambuesa en forma de rosa, pétalos de azúcar y perlas nacaradas",                              cat:"postre",  p:55,  c:[{n:"Betún extra",p:8},{n:"Flores de azúcar",p:10},{n:"Glitter dorado",p:8},{n:"Relleno de mermelada",p:9}]},
+  {id:8,  n:"Torre de Macarons Florales",   d:"Torre de macarons artesanales en tonos pastel: rosa, lavanda y frambuesa, con rellenos gourmet y flor seca encima",             cat:"postre",  p:85,  c:[{n:"Relleno de lemon curd",p:12},{n:"Relleno de lavanda",p:12},{n:"Caja floral de regalo",p:22},{n:"Relleno de fresa",p:10}]},
+  {id:9,  n:"Waffles Jardín Encantado",     d:"Waffles dorados con crema batida, fresas frescas, mermelada de rosas y polvo de pétalos iridiscentes",                          cat:"postre",  p:110, c:[{n:"Bola de helado",p:28},{n:"Frutas del bosque",p:20},{n:"Miel de flores",p:10},{n:"Nuez de macadamia",p:15}]},
+  {id:10, n:"Cheesecake Pétalos & Fresas",  d:"Cheesecake cremoso con base de galleta, glaseado de fresa y arándano, decorado con flores comestibles y fresas frescas",         cat:"postre",  p:98,  c:[{n:"Fresas caramelizadas",p:18},{n:"Base extra crocante",p:10},{n:"Salsa de maracuyá",p:12},{n:"Flores comestibles",p:14}]},
+  // ── MALTEADAS ─────────────────────────────────────────────
+  {id:11, n:"Malteada Jardín de Rosas",     d:"Malteada de vainilla con crema batida, pétalos de rosa comestibles, sprinkles florales y sirope de frambuesa",                  cat:"malteada",p:115, c:[{n:"Extra crema batida",p:10},{n:"Pétalos comestibles",p:14},{n:"Macarons de decoración",p:18},{n:"Sirope de rosas",p:10}]},
+  {id:12, n:"Shake Flor de Fresa",          d:"Malteada cremosa de fresa natural con crema montada, fresas frescas laminadas y flores de azúcar en tonos rosas",               cat:"malteada",p:118, c:[{n:"Extra fresa",p:12},{n:"Leche de coco",p:10},{n:"Crema de queso",p:12},{n:"Flores de azúcar",p:10}]},
+  {id:13, n:"Smoothie Violeta & Lavanda",   d:"Smoothie morado de arándanos, moras y lavanda con crema de vainilla y violetas cristalizadas encima",                           cat:"malteada",p:120, c:[{n:"Semillas de chía",p:8},{n:"Espinaca baby",p:6},{n:"Proteína vegetal",p:15},{n:"Leche de avena",p:10}]},
+  {id:14, n:"Malteada Rosa Bloom",          d:"Milkshake espeso de fresa con crema batida alta, sprinkles rosas y una fresa entera de decoración — ¡irresistible!",            cat:"malteada",p:125, c:[{n:"Extra fresa fresca",p:12},{n:"Donut mini de decoración",p:18},{n:"Crema de coco",p:10},{n:"Glitter comestible",p:8}]},
+  {id:15, n:"Frappé Pétalos de Rosas",      d:"Café frappé helado con leche de rosas, espuma de frambuesa, crema lila y pétalos comestibles — fresco y floral",               cat:"malteada",p:108, c:[{n:"Extra shot de café",p:10},{n:"Sirope caramelo rosa",p:8},{n:"Crema batida doble",p:10},{n:"Pétalos de rosa",p:10}]},
+  // ── SNACKS ────────────────────────────────────────────────
+  {id:16, n:"Yogurt Floral con Frutas",     d:"Yogurt griego cremoso con fresas, frambuesas, arándanos, granola crocante y miel de abeja — fresco y colorido",                 cat:"snack",   p:62,  c:[{n:"Extra granola",p:8},{n:"Miel extra",p:6},{n:"Semillas de chía",p:7},{n:"Coco rallado",p:6}]},
+  {id:17, n:"Barras de Granola Artesanal",  d:"Barras de avena, miel de abeja, frutos secos y semillas — crujientes y nutritivas, perfectas para llevar",                      cat:"snack",   p:38,  c:[{n:"Chispas de chocolate",p:8},{n:"Arándanos secos",p:8},{n:"Mantequilla de maní",p:10},{n:"Miel extra",p:5}]},
+  {id:18, n:"Fruta Picada Fresca",          d:"Bowl de frutas de temporada: fresas, melón, sandía, mango, uvas y kiwi — servido con tajín o chamoy al gusto",                 cat:"snack",   p:48,  c:[{n:"Chamoy",p:5},{n:"Tajín / chile",p:4},{n:"Limón",p:3},{n:"Tamarindo",p:5}]},
+  {id:19, n:"Brownies de Chocolate Fudge",  d:"Brownies húmedos de chocolate oscuro con frambuesas frescas, nueces y polvo de azúcar — irresistiblemente fudgy",              cat:"snack",   p:52,  c:[{n:"Helado de vainilla",p:25},{n:"Salsa de caramelo",p:10},{n:"Nueces extra",p:10},{n:"Frambuesas extra",p:12}]},
+  {id:20, n:"Donitas Glaseado Rosa",        d:"Minidonas esponjosas con glaseado rosa pastel y sprinkles multicolor — tan bonitas como deliciosas",                            cat:"snack",   p:35,  c:[{n:"Glaseado lila extra",p:7},{n:"Sprinkles florales",p:5},{n:"Crema de fresa",p:8},{n:"Chispas doradas",p:8}]},
+  {id:21, n:"Roles de Canela & Rosas",      d:"Roles esponjosos recién horneados con relleno de canela y azúcar morena, bañados en betún de queso crema y pétalos",           cat:"snack",   p:58,  c:[{n:"Extra betún queso crema",p:8},{n:"Nueces pecanas",p:10},{n:"Glaseado de lavanda",p:9},{n:"Pasas de uva",p:6}]},
+  {id:22, n:"Churros con Dip Floral",       d:"Churros crocantes con azúcar y canela, acompañados de dip de chocolate oscuro o cajeta — calientes y recién hechos",            cat:"snack",   p:45,  c:[{n:"Dip de cajeta",p:8},{n:"Dip de fresa",p:8},{n:"Extra azúcar y canela",p:5},{n:"Crema batida",p:7}]},
+  {id:23, n:"Pretzels con Dips Gourmet",    d:"Pretzels suaves recién horneados con sal de mar, servidos con dip de queso cheddar y mostaza honey artesanal",                  cat:"snack",   p:42,  c:[{n:"Dip extra queso cheddar",p:10},{n:"Dip mostaza honey",p:8},{n:"Mantequilla de ajo",p:8},{n:"Semillas de ajonjolí",p:5}]}
+];
+
+// ═══════════════════════════════════════════════════════════════
+// ESTADO
+// ═══════════════════════════════════════════════════════════════
+let carrito = [];
+const sel = {};
+
+// ═══════════════════════════════════════════════════════════════
+// REGISTRO
+// ═══════════════════════════════════════════════════════════════
+function registrar(){
+  const n=document.getElementById('rn').value.trim();
+  const e=document.getElementById('re').value.trim();
+  if(!n||!e||!e.includes('@')){document.getElementById('err').style.display='block';return;}
+  document.getElementById('unom').textContent=n;
+  document.getElementById('uav').textContent=n[0].toUpperCase();
+  document.getElementById('confTxt').textContent=`${n}, tu pedido está en camino. 🌸`;
+  document.getElementById('reg').style.display='none';
+  document.getElementById('main').style.display='block';
+  render('todos');
+}
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&document.getElementById('reg').style.display!=='none')registrar();});
+
+// ═══════════════════════════════════════════════════════════════
+// RENDER PRODUCTOS
+// ═══════════════════════════════════════════════════════════════
+function render(cat){
+  const lista = cat==='todos' ? P : P.filter(x=>x.cat===cat);
+  const catLbl = c=>c==='cafe'?'☕ Café':c==='postre'?'🍰 Postre':c==='malteada'?'🥤 Malteada':'🍓 Snack';
+  document.getElementById('grid').innerHTML = lista.map((p,i)=>{
+    const comps = p.c.map(c=>`
+      <label class="comp" id="cp-${p.id}-${sl(c.n)}" onclick="togComp(${p.id},'${c.n}',${c.p})">
+        <input type="checkbox"><span>${c.n}</span><span class="c-precio">+$${c.p}</span>
+      </label>`).join('');
+    return `
+    <div class="card" style="animation-delay:${i*.055}s" data-cat="${p.cat}">
+      <div class="p-img" id="ib-${p.id}">
+        <img class="foto" src="${F[p.id]}" alt="${p.n}" loading="lazy"
+          onload="this.classList.add('vis');document.getElementById('ib-${p.id}').classList.add('ok');"
+          onerror="if(!this.dataset.t){this.dataset.t='1';this.src='${FB[p.id]}';}else{this.style.display='none';document.getElementById('ib-${p.id}').classList.add('ok');}">
+        <div class="overlay"></div>
+        <div class="flor-corner">${FLOR[p.cat]}</div>
+        <div class="num">${p.id}</div>
+        <span class="cat-badge cat-${p.cat}">${catLbl(p.cat)}</span>
+      </div>
+      <div class="p-info">
+        <div class="p-nom">${p.n}</div>
+        <div class="p-desc">${p.d}</div>
+        <div class="comp-tit">Complementos</div>
+        <div class="comp-list">${comps}</div>
+        <div class="precio-row">
+          <div class="precio-col">
+            <span class="p-base">Base: $${p.p}</span>
+            <span class="p-total" id="pt-${p.id}">$${p.p}</span>
+          </div>
+          <button class="btn-add" onclick="addCart(${p.id})">Agregar 🌸</button>
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function sl(s){return s.toLowerCase().replace(/[^a-z0-9]/g,'_');}
+
+// ═══════════════════════════════════════════════════════════════
+// COMPLEMENTOS
+// ═══════════════════════════════════════════════════════════════
+function togComp(id,nombre,precio){
+  if(!sel[id])sel[id]={};
+  const el=document.getElementById(`cp-${id}-${sl(nombre)}`);
+  if(sel[id][nombre]){delete sel[id][nombre];el&&el.classList.remove('sel');}
+  else{sel[id][nombre]=precio;el&&el.classList.add('sel');}
+  const prod=P.find(x=>x.id===id);
+  const tot=prod.p+Object.values(sel[id]||{}).reduce((a,b)=>a+b,0);
+  const el2=document.getElementById(`pt-${id}`);
+  if(el2)el2.textContent=`$${tot}`;
+}
+
+// ═══════════════════════════════════════════════════════════════
+// CARRITO
+// ═══════════════════════════════════════════════════════════════
+function addCart(id){
+  const prod=P.find(x=>x.id===id);
+  const comps=sel[id]||{};
+  const extra=Object.values(comps).reduce((a,b)=>a+b,0);
+  carrito.push({...prod,pf:prod.p+extra,comps:Object.keys(comps)});
+  badge();
+  showToast(`¡${prod.n} agregado! 🌸`);
+}
+function badge(){
+  const b=document.getElementById('cn');
+  b.style.display=carrito.length?'flex':'none';
+  b.textContent=carrito.length;
+}
+function showToast(m){
+  const t=document.getElementById('toast');t.textContent=m;t.classList.add('vis');
+  setTimeout(()=>t.classList.remove('vis'),2200);
+}
+function abrirCart(){renderCart();document.getElementById('mCart').classList.add('vis');}
+function cerrarCart(){document.getElementById('mCart').classList.remove('vis');}
+function renderCart(){
+  const b=document.getElementById('cartBody');
+  if(!carrito.length){b.innerHTML=`<div class="cart-empty"><div>🌸</div><p>¡Aún no tienes nada!<br>Elige algo de nuestro jardín 🌷</p></div>`;return;}
+  let tot=0;
+  b.innerHTML=carrito.map((item,i)=>{
+    tot+=item.pf;
+    const ct=item.comps.length?`Con: ${item.comps.join(', ')}`:'Sin complementos';
+    return `<div class="ci">
+      <div class="ci-img"><img src="${F[item.id]}" onerror="this.src='${FB[item.id]}'" alt="${item.n}"></div>
+      <div class="ci-info"><div class="ci-nom">${item.n}</div><div class="ci-comp">${ct}</div></div>
+      <span class="ci-p">$${item.pf}</span>
+      <button class="btn-q" onclick="rmCart(${i})">✕</button>
+    </div>`;
+  }).join('')+`<div class="cart-tot"><span>Total a pagar</span><span>$${tot}</span></div>`;
+}
+function rmCart(i){carrito.splice(i,1);badge();renderCart();}
+function pedirOrden(){
+  if(!carrito.length){showToast('¡Agrega algo primero! 🌸');return;}
+  const tieneCafe=carrito.some(x=>x.cat==='cafe');
+  document.getElementById('standRem').style.display=tieneCafe?'block':'none';
+  cerrarCart();
+  document.getElementById('mConf').classList.add('vis');
+  carrito=[];badge();
+}
+function cerrarConf(){document.getElementById('mConf').classList.remove('vis');}
+
+// ═══════════════════════════════════════════════════════════════
+// FILTROS
+// ═══════════════════════════════════════════════════════════════
+function filtrar(cat,btn){
+  document.querySelectorAll('.f-btn').forEach(b=>b.classList.remove('act'));
+  btn.classList.add('act');render(cat);
+}
+</script>
+</body>
+</html>
